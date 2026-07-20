@@ -19,9 +19,6 @@ public class Topic {
         this.partitioner = new Partitioner();    
         this.partitions = new ArrayList<>();
 
-        Partition partition0 = new Partition(0);
-        partitions.add(partition0);
-
         // Create 3 partitions
         partitions.add(new Partition(0));
         partitions.add(new Partition(1));
