@@ -20,9 +20,9 @@ public class Topic {
         this.partitions = new ArrayList<>();
 
         // Create 3 partitions
-        partitions.add(new Partition(0));
-        partitions.add(new Partition(1));
-        partitions.add(new Partition(2));
+        partitions.add(new Partition(0, name));
+        partitions.add(new Partition(1, name));
+        partitions.add(new Partition(2, name));
     }
 
     public String getName() {

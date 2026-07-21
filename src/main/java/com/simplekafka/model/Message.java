@@ -5,7 +5,7 @@ public class Message {
     private final String key;
     private final String payload;
 
-    private int offset;
+    private long offset;
 
     public Message(String topic, String key, String payload) {
         this.topic = topic;
@@ -21,10 +21,10 @@ public class Message {
     public String getPayload() {
         return payload;
     }
-    public int getOffset() {
+    public long getOffset() {
         return offset;
     }
-    public void setOffset(int offset) {
+    public void setOffset(long offset) {
         this.offset = offset;
     }
 }

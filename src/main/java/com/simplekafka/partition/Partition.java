@@ -10,12 +10,12 @@ public class Partition {
     private final int partitionId;
     private final MessageStore messageStore;
 
-    private int nextOffset;
+    private long nextOffset;
 
-    public Partition(int partitionId) {
+    public Partition(int partitionId, String topicName) {
         this.partitionId = partitionId;
-        this.messageStore = new MessageStore();
-        this.nextOffset = 0;
+        this.messageStore = new MessageStore(partitionId, topicName);
+        this.nextOffset = messageStore.getNextOffset();
     }
 
     public int getPartitionId() {
