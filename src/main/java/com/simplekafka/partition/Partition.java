@@ -23,6 +23,7 @@ public class Partition {
     }
 
     public synchronized void append(Message message) {
+        System.out.println("[Partition] Assigning Offset : " + nextOffset);
         message.setOffset(nextOffset);
         nextOffset++;
         messageStore.store(message);
