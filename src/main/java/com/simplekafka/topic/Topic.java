@@ -37,5 +37,8 @@ public class Topic {
         System.out.println("Stored in Partition " + partition.getPartitionId());
     }
 
-   
+    public List<Message> fetch(int partitionId, long offset) {
+        Partition partition = partitions.get(partitionId);
+        return partition.readFromOffset(offset);
+    }
 }

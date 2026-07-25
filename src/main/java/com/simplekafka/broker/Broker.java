@@ -6,9 +6,9 @@ import com.simplekafka.topic.Topic;
 import com.simplekafka.topic.TopicManager;
 
 import java.io.IOException;
+import java.util.List;
 
-public class Broker implements MessageHandler {
-    private static final String DEFAULT_TOPIC = "default";
+public class Broker implements BrokerService {
 
     private final TopicManager topicManager;
     private final TcpServer tcpServer;
@@ -19,12 +19,18 @@ public class Broker implements MessageHandler {
     }
 
     @Override
-    public void handle(Message message) {
+    public void produce(Message message) {
         Topic topic = topicManager.getOrCreateTopic(message.getTopic());
         topic.publish(message);
-         System.out.println(
+        System.out.println(
             "Broker stored message in topic: " + topic.getName()
         );
+    }
+
+    @Override
+    public List<Message> fetch(String topicName, int partitionId, long offset) {
+        Topic topic = topicManager.getOrCreateTopic(topicName);
+        return topic.fetch(partitionId, offset);
     }
 
     public void start() throws IOException {

@@ -33,7 +33,7 @@ public class MessageStore {
             throw new RuntimeException("Unable to initialize log file",e);
         }
     }
-    public void store(Message message) {
+    public synchronized void store(Message message) {
         messages.add(message);
         try {
             String record = message.getOffset() + "|" + message.getTopic() + "|" + message.getKey() + "|" + message.getPayload() +
@@ -56,7 +56,7 @@ public class MessageStore {
     }
 
     
-    public List<Message> getMessagesFromOffset(long offset) {
+    public synchronized List<Message> getMessagesFromOffset(long offset) {
 
         List<Message> result = new ArrayList<>();
 
@@ -75,7 +75,7 @@ public class MessageStore {
         return lastMessage.getOffset() + 1;
     }
 
-    private void loadMessages() {
+    private synchronized void loadMessages() {
 
         try {
             List<String> lines = Files.readAllLines(logFile);

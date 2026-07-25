@@ -22,7 +22,7 @@ public class Partition {
         return partitionId;
     }
 
-    public void append(Message message) {
+    public synchronized void append(Message message) {
         message.setOffset(nextOffset);
         nextOffset++;
         messageStore.store(message);
@@ -32,7 +32,7 @@ public class Partition {
         return messageStore;
     }
     
-    public List<Message> readFromOffset(long offset) {
+    public synchronized List<Message> readFromOffset(long offset) {
         return messageStore.getMessagesFromOffset(offset);
     }
 }
